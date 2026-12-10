@@ -1,0 +1,6 @@
+{
+  "name": "Supermarket Tycoon 3D",
+  "description": "First-person 3D supermarket business simulation game with manual shelf stocking, checkout scanning, customer AI, and store expansion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
