@@ -3,6 +3,7 @@ import { SceneManager } from './SceneManager';
 import { TextureFactory } from './TextureFactory';
 import { AudioManager } from './AudioManager';
 import { InputManager } from './InputManager';
+import { crazyGamesSDK } from './CrazyGamesSDK';
 import { LightingSystem } from '../world/Lighting';
 import { ExteriorEnvironment } from '../world/Environment';
 import { SECOND_FLOOR_Y, SupermarketBuilding } from '../world/Supermarket';
@@ -333,6 +334,12 @@ export class SupermarketGame {
     this.emitHUDState(false);
     this.clock.start();
     this.scheduleNextTick();
+
+    // Initialize CrazyGames HTML5 SDK v3 and signal scene load complete
+    void crazyGamesSDK.init((muted) => {
+      this.updateSettings({ muted });
+    });
+    crazyGamesSDK.loadingStop();
   }
 
   private loadSettings(): GameSettings {
@@ -391,6 +398,7 @@ export class SupermarketGame {
     this.screen = next;
     const activePlay = next === 'playing';
     this.inputManager.setEnabled(activePlay);
+    crazyGamesSDK.setGameplayActive(activePlay);
     if (!activePlay) {
       this.interaction.clearTarget();
     }
@@ -669,6 +677,7 @@ export class SupermarketGame {
     const res = this.inventory.addXP(amount);
     if (res.leveledUp) {
       this.audioManager.playOrderConfirm();
+      crazyGamesSDK.happytime();
       this.customerManager.setMaxActiveCustomers(4 + res.newLevel);
       const unlockDetail =
         res.unlockedProducts.length > 0
